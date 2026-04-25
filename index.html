@@ -2,33 +2,157 @@
 <html lang="id">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-  <title>Data Warga - Sistem Pendataan</title>
-  <meta property="og:title" content="Data Warga - Sistem Pendataan">
-  <meta property="og:description" content="Sistem pendataan warga yang mudah diakses bersama">
-  <meta property="og:image" content="https://cdn-icons-png.flaticon.com/512/615/615075.png">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <title>Kai Pisang - Point of Sales</title>
+  
+  <!-- Meta untuk PWA dan SEO -->
+  <meta name="description" content="Kai Pisang - Aplikasi Point of Sales (POS) modern untuk segala jenis usaha, mudah digunakan dan cepat">
+  <meta name="theme-color" content="#f4c542">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Kai Pisang POS">
+  
+  <!-- Open Graph -->
+  <meta property="og:title" content="Kai Pisang - Point of Sales">
+  <meta property="og:description" content="Aplikasi POS modern yang memudahkan pencatatan penjualan, stok, dan laporan bisnis Anda">
+  <meta property="og:image" content="https://cdn-icons-png.flaticon.com/512/869/869636.png">
+  <meta property="og:type" content="website">
+  
+  <!-- Favicon untuk Kai Pisang (brand pisang + unsur POS/penjualan) -->
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🍌</text></svg>">
+  
+  <!-- Apple Touch Icon -->
+  <link rel="apple-touch-icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🍌</text></svg>">
+  
+  <!-- Manifest PWA -->
+  <link rel="manifest" href="data:application/manifest+json,%7B%22name%22%3A%22Kai%20Pisang%20-%20Point%20of%20Sales%22%2C%22short_name%22%3A%22Kai%20Pisang%22%2C%22description%22%3A%22Aplikasi%20POS%20modern%20untuk%20catat%20penjualan%2C%20stok%2C%20dan%20laporan%20bisnis%22%2C%22start_url%22%3A%22.%2F%22%2C%22display%22%3A%22standalone%22%2C%22background_color%22%3A%22%23fef9e7%22%2C%22theme_color%22%3A%22%23f4c542%22%2C%22icons%22%3A%5B%7B%22src%22%3A%22data%3Aimage%2Fsvg%2Bxml%2C%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%20100%20100%27%3E%3Ctext%20y%3D%27.9em%27%20font-size%3D%2790%27%3E%F0%9F%8D%8C%3C%2Ftext%3E%3C%2Fsvg%3E%22%2C%22sizes%22%3A%22any%22%2C%22type%22%3A%22image%2Fsvg%2Bxml%22%2C%22purpose%22%3A%22any%20maskable%22%7D%5D%7D">
+  
   <style>
     * { margin:0; padding:0; box-sizing:border-box; }
-    html, body { width:100%; height:100%; overflow:hidden; background:#f0f4f8; }
-    iframe { width:100%; height:100%; border:none; display:block; }
+    html, body { 
+      width:100%; 
+      height:100%; 
+      overflow:hidden; 
+      background:#f4c542; /* Warna kuning pisang khas Kai Pisang */
+      font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+    }
+    
+    /* Splash screen untuk PWA dengan tema pisang */
+    .splash {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(145deg, #f4c542 0%, #f5d76e 50%, #f9e076 100%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      z-index: 9999;
+      transition: opacity 0.4s ease-out;
+      pointer-events: none;
+      box-shadow: inset 0 0 80px rgba(0,0,0,0.05);
+    }
+    .splash-logo {
+      font-size: 80px;
+      margin-bottom: 16px;
+      filter: drop-shadow(0 8px 12px rgba(0,0,0,0.2));
+      animation: float 2s infinite alternate ease-in-out;
+    }
+    .splash-text {
+      color: #4a3f1e;
+      font-size: 32px;
+      font-weight: 800;
+      letter-spacing: 3px;
+      text-shadow: 0 2px 6px rgba(255,255,255,0.7);
+      background: rgba(255,255,255,0.4);
+      padding: 8px 28px;
+      border-radius: 40px;
+      backdrop-filter: blur(4px);
+    }
+    .splash-sub {
+      color: #5a4e2c;
+      font-size: 16px;
+      margin-top: 8px;
+      font-weight: 500;
+      letter-spacing: 1px;
+      opacity: 0.9;
+    }
+    @keyframes float {
+      0% { transform: translateY(0); }
+      100% { transform: translateY(-12px); }
+    }
+    
+    iframe { 
+      width:100%; 
+      height:100%; 
+      border:none; 
+      display:block; 
+      background:#fef9e7;
+    }
   </style>
 </head>
 <body>
-<script>
-  // Ambil parameter dari URL (opsional)
-  const params = new URLSearchParams(window.location.search);
-  const userId = params.get('user') || params.get('id') || 'public';
-  
-  // URL Apps Script + parameter
-  const BASE_URL = 'https://script.google.com/macros/s/AKfycbzvfRNJZazg7GHtLl6Iy4DvlKixOLn9AQSwWBStbe3yaLOEI9NpKbm7aLYP8erR0K6ZyA/exec';
-  const fullURL = BASE_URL + (BASE_URL.includes('?') ? '&' : '?') + 'user=' + encodeURIComponent(userId);
-  
-  // Buat iframe fullscreen
-  const iframe = document.createElement('iframe');
-  iframe.src = fullURL;
-  iframe.setAttribute('allowfullscreen', '');
-  iframe.setAttribute('allow', 'geolocation; microphone; camera');
-  document.body.appendChild(iframe);
-</script>
+  <!-- Splash screen khas Kai Pisang POS -->
+  <div id="splashScreen" class="splash">
+    <div class="splash-logo">🍌</div>
+    <div class="splash-text">Kai Pisang</div>
+    <div class="splash-sub">Point of Sales</div>
+  </div>
+
+  <script>
+    // Ambil parameter dari URL (opsional, misal: ?outlet=1 atau ?kasir=andi)
+    const params = new URLSearchParams(window.location.search);
+    const userId = params.get('user') || params.get('id') || params.get('outlet') || 'pos';
+    
+    // URL Apps Script untuk aplikasi POS Kai Pisang
+    const BASE_URL = 'https://script.google.com/macros/s/AKfycbzvfRNJZazg7GHtLl6Iy4DvlKixOLn9AQSwWBStbe3yaLOEI9NpKbm7aLYP8erR0K6ZyA/exec';
+    const fullURL = BASE_URL + (BASE_URL.includes('?') ? '&' : '?') + 'user=' + encodeURIComponent(userId);
+    
+    // Buat iframe fullscreen untuk aplikasi POS
+    const iframe = document.createElement('iframe');
+    iframe.src = fullURL;
+    iframe.setAttribute('allowfullscreen', '');
+    iframe.setAttribute('allow', 'geolocation; microphone; camera');
+    iframe.title = 'Kai Pisang - Point of Sales';
+    
+    // Sembunyikan splash screen setelah iframe termuat
+    window.addEventListener('load', function() {
+      const splash = document.getElementById('splashScreen');
+      
+      iframe.addEventListener('load', function() {
+        if (splash) {
+          splash.style.opacity = '0';
+          setTimeout(() => {
+            if (splash.parentNode) splash.parentNode.removeChild(splash);
+          }, 500);
+        }
+      });
+      
+      // Fallback: hilangkan splash setelah 3.5 detik jika iframe tidak memicu load
+      setTimeout(() => {
+        if (splash && splash.parentNode) {
+          splash.style.opacity = '0';
+          setTimeout(() => {
+            if (splash.parentNode) splash.parentNode.removeChild(splash);
+          }, 500);
+        }
+      }, 3500);
+    });
+    
+    document.body.appendChild(iframe);
+    
+    // Service worker dasar untuk PWA (cache ringan)
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register("data:application/javascript," + encodeURIComponent(
+          "self.addEventListener('install', e => self.skipWaiting());" +
+          "self.addEventListener('activate', e => e.waitUntil(clients.claim()));" +
+          "self.addEventListener('fetch', e => e.respondWith(fetch(e.request).catch(() => caches.match(e.request))));"
+        )).catch(err => console.log('SW registration for Kai Pisang POS:', err));
+      });
+    }
+  </script>
 </body>
 </html>
